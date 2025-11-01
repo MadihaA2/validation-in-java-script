@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Validation in JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    input {
+      display: block;
+      margin: 10px 0;
+      padding: 8px;
+      width: 250px;
+    }
+    #message {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>📝 Car Show Registration Form</h2>
+
+  <form id="carForm" onsubmit="return validateForm()">
+    <label>Name:</label>
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <label>Email:</label>
+    <input type="text" id="email" placeholder="Enter your email">
+
+    <label>Favorite Car:</label>
+    <input type="text" id="car" placeholder="e.g. Lamborghini, Ferrari">
+
+    <input type="submit" value="Register">
+    <p id="message"></p>
+  </form>
+
+  <script>
+    // ✅ JavaScript Validation Function
+    function validateForm() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const car = document.getElementById("car").value.trim();
+      const message = document.getElementById("message");
+
+      // Reset message
+      message.innerText = "";
+
+      // ✅ Check for empty fields
+      if (name === "" || email === "" || car === "") {
+        message.innerText = "⚠️ Please fill out all fields.";
+        return false; // stop form submission
+      }
+
+      // ✅ Email format validation
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        message.innerText = "❌ Please enter a valid email address.";
+        return false;
+      }
+
+      // ✅ Name should be at least 3 characters
+      if (name.length < 3) {
+        message.innerText = "⚠️ Name must be at least 3 characters long.";
+        return false;
+      }
+
+      // ✅ Success message
+      message.style.color = "green";
+      message.innerText = "✅ Registration successful! Welcome to the Car Show!";
+      return false; // keep it false to stop real form submit (for demo)
+    }
+  </script>
+</body>
+</html>
